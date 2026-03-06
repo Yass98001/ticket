@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Match Ticket</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:380px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    color:#555;
+    font-size:14px;
+}
+
+.match{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:15px;
+}
+
+.team{
+    text-align:center;
+}
+
+.team img{
+    width:55px;
+}
+
+.time{
+    text-align:center;
+}
+
+.time h1{
+    margin:5px 0;
+    font-size:32px;
+}
+
+.qr{
+    text-align:center;
+    margin:20px 0;
+}
+
+.qr img{
+    width:200px;
+}
+
+.timer{
+    text-align:center;
+    color:#1d9c63;
+    font-weight:bold;
+}
+
+.info{
+    background:#f0f3f2;
+    border-radius:12px;
+    padding:15px;
+    margin-top:15px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    font-size:14px;
+}
+
+.info span{
+    color:#555;
+}
+
+.value{
+    font-weight:bold;
+}
+
+.button{
+    margin-top:20px;
+}
+
+.button button{
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#1d9c63;
+    color:white;
+    font-size:16px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.footer{
+    text-align:center;
+    font-size:12px;
+    margin-top:10px;
+    color:#555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+samedi 7 mars. 2026 — Complexe Sportif Mohammed V
+</div>
+
+<div class="match">
+
+<div class="team">
+<img src="raja.png">
+<div>RAJA</div>
+</div>
+
+<div class="time">
+<div>Aujourd'hui</div>
+<h1>22:00</h1>
+</div>
+
+<div class="team">
+<img src="ocs.png">
+<div>OCS</div>
+</div>
+
+</div>
+
+<div class="qr">
+<img src="qr.png">
+</div>
+
+<div class="timer">
+Ce QR code se met à jour toutes les <span id="countdown">01:00</span>
+</div>
+
+<div class="info">
+
+<div>
+<span>Catégorie</span><br>
+<div class="value">SILVER NORD</div>
+</div>
+
+<div>
+<span>Porte</span><br>
+<div class="value">6</div>
+</div>
+
+<div>
+<span>Zone</span><br>
+<div class="value">Zone 2</div>
+</div>
+
+<div>
+<span>Rang</span><br>
+<div class="value">G</div>
+</div>
+
+<div>
+<span>Siège</span><br>
+<div class="value">3</div>
+</div>
+
+</div>
+
+<div class="button">
+<button>Transférer le billet</button>
+</div>
+
+<div class="footer">
+QR Code unique et personnel. <br>
+Valable pour une seule entrée.
+</div>
+
+</div>
+
+<script>
+
+let time = 60;
+
+function startCountdown(){
+
+    let minutes = Math.floor(time/60);
+    let seconds = time % 60;
+
+    seconds = seconds < 10 ? "0"+seconds : seconds;
+
+    document.getElementById("countdown").innerText =
+        "0" + minutes + ":" + seconds;
+
+    time--;
+
+    if(time < 0){
+        location.reload();
+    }
+
+}
+
+setInterval(startCountdown,1000);
+
+</script>
+
+</body>
+</html>
