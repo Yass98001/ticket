@@ -1,251 +1,277 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Raja vs OCS</title>
+    <style>
+        :root {
+            --raja-green: #006b3d;
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --gray-text: #777;
+        }
 
-<title>Match Ticket</title>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
 
-<style>
+        .ticket-container {
+            background-color: white;
+            width: 380px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
 
-body{
-    margin:0;
-    font-family:Arial, Helvetica, sans-serif;
-    background:#f5f5f5;
-    display:flex;
-    justify-content:center;
-}
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            font-size: 12px;
+            color: var(--gray-text);
+        }
 
-.ticket{
+        /* Match Info */
+        .match-info {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+            padding: 10px 0;
+        }
 
-    width:100%;
-    max-width:420px;
-    background:white;
-    min-height:100vh;
-}
+        .team img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
 
-.top{
-    padding:20px;
-    text-align:center;
-    color:#666;
-    font-size:14px;
-}
+        .team p {
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 14px;
+        }
 
-.match{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:10px 25px;
-}
+        .match-time {
+            text-align: center;
+        }
 
-.team{
-    text-align:center;
-}
+        .match-time span {
+            display: block;
+            color: var(--gray-text);
+            font-size: 14px;
+        }
 
-.team img{
-    width:60px;
-}
+        .match-time h2 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+        }
 
-.time{
-    text-align:center;
-}
+        /* QR Section */
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
 
-.time span{
-    color:#777;
-    font-size:14px;
-}
+        .qr-border {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 15px;
+            background: #fff;
+        }
 
-.time h1{
-    margin:5px 0;
-    font-size:34px;
-}
+        .qr-border img {
+            width: 180px;
+            height: 180px;
+        }
 
-.qr{
-    margin-top:15px;
-    display:flex;
-    justify-content:center;
-}
+        /* Animated Progress Line */
+        .timer-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
 
-.qr img{
-    width:220px;
-    border-radius:15px;
-}
+        .progress-bar-bg {
+            width: 90%;
+            height: 6px;
+            background-color: #e0e0e0;
+            margin: 10px auto;
+            border-radius: 3px;
+            overflow: hidden;
+        }
 
-.timer{
-    text-align:center;
-    margin-top:10px;
-    font-size:14px;
-}
+        #progress-fill {
+            height: 100%;
+            width: 100%;
+            background-color: var(--raja-green);
+        }
 
-.timer span{
-    color:#159e5c;
-    font-weight:bold;
-}
+        .timer-text {
+            font-size: 14px;
+            color: #333;
+        }
 
-.slider{
-    height:6px;
-    background:#159e5c;
-    margin:10px 20px;
-    border-radius:10px;
-}
+        #countdown {
+            color: var(--raja-green);
+            font-weight: bold;
+        }
 
-.details{
+        /* Seating Details */
+        .details-grid {
+            background-color: #f1f8f5;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
 
-    background:#eef2f1;
-    margin:15px;
-    border-radius:15px;
-    padding:20px;
+        .detail-item label {
+            display: block;
+            color: var(--gray-text);
+            font-size: 11px;
+            text-transform: uppercase;
+        }
 
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:15px;
+        .detail-item span {
+            font-weight: bold;
+            font-size: 15px;
+        }
 
-}
+        .full-width {
+            grid-column: span 2;
+        }
 
-.label{
-    color:#777;
-    font-size:13px;
-}
+        /* Footer Button */
+        .btn-transfer {
+            background-color: var(--raja-green);
+            color: white;
+            width: 90%;
+            margin: 0 auto 20px;
+            padding: 12px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
 
-.value{
-    font-weight:bold;
-    margin-top:3px;
-}
-
-.transfer{
-
-    margin:20px;
-
-}
-
-.transfer button{
-
-    width:100%;
-    padding:16px;
-    border:none;
-    background:#0c7a45;
-    color:white;
-    font-size:16px;
-    border-radius:12px;
-    cursor:pointer;
-
-}
-
-.bottom{
-    text-align:center;
-    font-size:12px;
-    color:#666;
-    padding:10px 20px 30px;
-}
-
-</style>
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--raja-green);
+            padding-bottom: 10px;
+            line-height: 1.4;
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="ticket">
+<div class="ticket-container">
+    <div class="header">
+        <span>samedi 7 mars. 2026</span>
+        <span>Complexe Sportif Mohammed V</span>
+    </div>
 
-<div class="top">
-samedi 7 mars. 2026 &nbsp;&nbsp;&nbsp; Complexe Sportif Mohammed V
-</div>
+    <div class="match-info">
+        <div class="team">
+            <img src="raja.png" alt="Raja">
+            <p>RAJA</p>
+        </div>
+        <div class="match-time">
+            <span>Aujourd'hui</span>
+            <h2>22:00</h2>
+        </div>
+        <div class="team">
+            <img src="ocs.png" alt="OCS">
+            <p>OCS</p>
+        </div>
+    </div>
 
-<div class="match">
+    <div class="qr-section">
+        <div class="qr-border">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TicketID12345" alt="QR Code">
+        </div>
+        
+        <div class="timer-container">
+            <div class="progress-bar-bg">
+                <div id="progress-fill"></div>
+            </div>
+            <p class="timer-text">Ce QR code se met à jour toutes les <span id="countdown">00:60</span></p>
+        </div>
+    </div>
 
-<div class="team">
-<img src="raja.png">
-<div>RAJA</div>
-</div>
+    <div class="details-grid">
+        <div class="detail-item">
+            <label>Catégorie</label>
+            <span>SILVER NORD</span>
+        </div>
+        <div class="detail-item">
+            <label>Porte</label>
+            <span>6</span>
+        </div>
+        <div class="detail-item">
+            <label>Zone</label>
+            <span>Zone 2</span>
+        </div>
+        <div class="detail-item">
+            <label>Rang</label>
+            <span>G</span>
+        </div>
+        <div class="detail-item full-width">
+            <label>Siège</label>
+            <span>3</span>
+        </div>
+    </div>
 
-<div class="time">
-<span>Aujourd'hui</span>
-<h1>22:00</h1>
-</div>
+    <div class="btn-transfer">
+        <span style="margin-right: 8px;">✈</span> Transférer le billet
+    </div>
 
-<div class="team">
-<img src="ocs.png">
-<div>OCS</div>
-</div>
-
-</div>
-
-<div class="qr">
-<img src="qr.png">
-</div>
-
-<div class="slider"></div>
-
-<div class="timer">
-Ce QR code se met à jour toutes les <span id="countdown">01:00</span>
-</div>
-
-<div class="details">
-
-<div>
-<div class="label">Catégorie</div>
-<div class="value">SILVER NORD</div>
-</div>
-
-<div>
-<div class="label">Porte</div>
-<div class="value">6</div>
-</div>
-
-<div>
-<div class="label">Zone</div>
-<div class="value">Zone 2</div>
-</div>
-
-<div>
-<div class="label">Rang</div>
-<div class="value">G</div>
-</div>
-
-<div>
-<div class="label">Siège</div>
-<div class="value">3</div>
-</div>
-
-</div>
-
-<div class="transfer">
-<button>✈️ Transférer le billet</button>
-</div>
-
-<div class="bottom">
-QR Code unique et personnel.<br>
-Valable pour une seule entrée.
-</div>
-
+    <div class="footer-note">
+        <strong>QR Code unique et personnel.</strong><br>
+        Valable pour une seule entrée.
+    </div>
 </div>
 
 <script>
+    let timeLeft = 60;
+    const countdownElement = document.getElementById('countdown');
+    const progressFill = document.getElementById('progress-fill');
 
-let time = 60;
+    function updateTimer() {
+        let seconds = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+        countdownElement.innerText = `00:${seconds}`;
+        
+        // Update green line width
+        let percentage = (timeLeft / 60) * 100;
+        progressFill.style.width = percentage + '%';
 
-function countdown(){
+        if (timeLeft === 0) {
+            timeLeft = 60; // Reset
+        } else {
+            timeLeft--;
+        }
+    }
 
-let m = Math.floor(time/60);
-let s = time % 60;
-
-if(s < 10){
-s = "0"+s;
-}
-
-document.getElementById("countdown").innerText =
-"0"+m+":"+s;
-
-time--;
-
-if(time < 0){
-
-location.reload();
-
-}
-
-}
-
-setInterval(countdown,1000);
-
+    setInterval(updateTimer, 1000);
 </script>
 
 </body>
