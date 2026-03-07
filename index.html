@@ -1,1 +1,280 @@
 
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Raja vs OCS</title>
+    <style>
+        :root {
+            --raja-green: #006b3d;
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --gray-text: #777;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .ticket-container {
+            background-color: white;
+            width: 380px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 20px;
+            font-size: 12px;
+            color: var(--gray-text);
+        }
+
+        /* Match Info */
+        .match-info {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .team img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+        }
+
+        .team p {
+            font-weight: bold;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        .match-time {
+            text-align: center;
+        }
+
+        .match-time span {
+            display: block;
+            color: var(--gray-text);
+            font-size: 14px;
+        }
+
+        .match-time h2 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        /* QR Section */
+        .qr-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .qr-border {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 15px;
+            background: #fff;
+        }
+
+        .qr-border img {
+            width: 180px;
+            height: 180px;
+        }
+
+        /* Animated Progress Line */
+        .timer-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .progress-bar-bg {
+            width: 90%;
+            height: 6px;
+            background-color: #e0e0e0;
+            margin: 10px auto;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        #progress-fill {
+            height: 100%;
+            width: 100%;
+            background-color: var(--raja-green);
+        }
+
+        .timer-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        #countdown {
+            color: var(--raja-green);
+            font-weight: bold;
+        }
+
+        /* Seating Details */
+        .details-grid {
+            background-color: #f1f8f5;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .detail-item label {
+            display: block;
+            color: var(--gray-text);
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .detail-item span {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        /* Footer Button */
+        .btn-transfer {
+            background-color: var(--raja-green);
+            color: white;
+            width: 90%;
+            margin: 0 auto 20px;
+            padding: 12px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--raja-green);
+            padding-bottom: 10px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="ticket-container">
+    <div class="header">
+        <span>samedi 7 mars. 2026</span>
+        <span>Complexe Sportif Mohammed V</span>
+    </div>
+
+    <div class="match-info">
+        <div class="team">
+            <img src="raja.png" alt="Raja">
+            <p>RAJA</p>
+        </div>
+        <div class="match-time">
+            <span>Aujourd'hui</span>
+            <h2>22:00</h2>
+        </div>
+        <div class="team">
+            <img src="ocs.png" alt="OCS">
+            <p>OCS</p>
+        </div>
+    </div>
+
+    <div class="qr-section">
+        <div class="qr-border">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=TicketID12345" alt="QR Code">
+        </div>
+        
+        <div class="timer-container">
+            <div class="progress-bar-bg">
+                <div id="progress-fill"></div>
+            </div>
+            <p class="timer-text">Ce QR code se met à jour toutes les <span id="countdown">00:60</span></p>
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div class="detail-item">
+            <label>Catégorie</label>
+            <span>SILVER NORD</span>
+        </div>
+        <div class="detail-item">
+            <label>Porte</label>
+            <span>6</span>
+        </div>
+        <div class="detail-item">
+            <label>Zone</label>
+            <span>Zone 2</span>
+        </div>
+        <div class="detail-item">
+            <label>Rang</label>
+            <span>G</span>
+        </div>
+        <div class="detail-item full-width">
+            <label>Siège</label>
+            <span>3</span>
+        </div>
+    </div>
+
+    <div class="btn-transfer">
+        <span style="margin-right: 8px;">✈</span> Transférer le billet
+    </div>
+
+    <div class="footer-note">
+        <strong>QR Code unique et personnel.</strong><br>
+        Valable pour une seule entrée.
+    </div>
+</div>
+
+<script>
+    let timeLeft = 60;
+    const countdownElement = document.getElementById('countdown');
+    const progressFill = document.getElementById('progress-fill');
+
+    function updateTimer() {
+        let seconds = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+        countdownElement.innerText = `00:${seconds}`;
+        
+        // Update green line width
+        let percentage = (timeLeft / 60) * 100;
+        progressFill.style.width = percentage + '%';
+
+        if (timeLeft === 0) {
+            timeLeft = 60; // Reset
+        } else {
+            timeLeft--;
+        }
+    }
+
+    setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
